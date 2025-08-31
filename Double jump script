@@ -1,0 +1,19 @@
+local Players = game:GetService("Players")
+local player = Players.LocalPlayer
+local character = player.Character or player.CharacterAdded:Wait()
+local humanoid = character:WaitForChild("Humanoid")
+
+local canDoubleJump = true
+
+humanoid.Jump:Connect(function()
+    if canDoubleJump then
+        canDoubleJump = false
+        humanoid:ChangeState(Enum.HumanoidStateType.Jumping)
+    end
+end)
+
+humanoid.StateChanged:Connect(function(oldState, newState)
+    if newState == Enum.HumanoidStateType.Landed then
+        canDoubleJump = true
+    end
+end)
